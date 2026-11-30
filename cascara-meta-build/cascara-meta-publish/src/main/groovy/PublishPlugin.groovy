@@ -10,15 +10,17 @@ class PublishPlugin implements Plugin<Project> {
         project.pluginManager.apply("maven-publish")
         project.pluginManager.apply("signing")
 
-        def projName = project.name
+        def projName  = project.name
         def mavenName = project.hasProperty("maven_name") ? project.property("maven_name").toString() : projName
         def projTitle = project.hasProperty("title") ? project.property("title").toString() : projName
-        def projDesc = project.description ?: ""
-        def projUrl = project.hasProperty("url") ? project.property("url").toString() : null
+        def projDesc  = project.description ?: ""
+
+        def projUrl    = project.hasProperty("url") ? project.property("url").toString() : "https://qishr.github.io/cascara"
+        def scmUrl     = project.hasProperty("scm_url") ? project.property("scm_url").toString() : "https://github.com/qishr/${project.property("maven_name").toString()}"
+        def scmConn    = project.hasProperty("scm_conn") ? project.property("scm_conn").toString() : "scm:git:https://github.com/qishr/${project.property("maven_name").toString()}.git"
+        def scmDevConn = project.hasProperty("scm_dev_conn") ? project.property("scm_dev_conn").toString() : "scm:git:https://github.com/qishr/${project.property("maven_name").toString()}.git"
+
         def overrideLicense = project.hasProperty("overrideLicense") ? project.property("overrideLicense").toString() : null
-        def scmUrl = project.hasProperty("scm_url") ? project.property("scm_url").toString() : null
-        def scmConn = project.hasProperty("scm_conn") ? project.property("scm_conn").toString() : null
-        def scmDevConn = project.hasProperty("scm_dev_conn") ? project.property("scm_dev_conn").toString() : null
 
         // Create a configuration-cache safe provider for resolved versions using project.objects/providers
         // WITHOUT capturing the 'project' instance inside execution closures.

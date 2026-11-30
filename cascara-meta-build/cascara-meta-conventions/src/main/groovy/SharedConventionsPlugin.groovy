@@ -14,9 +14,10 @@ import org.gradle.process.CommandLineArgumentProvider
 import org.gradle.testing.jacoco.tasks.JacocoReport
 
 class SharedConventionsPlugin implements Plugin<Project> {
-
     @Override
     void apply(Project project) {
+
+        project.group = 'io.github.qishr'
 
         project.pluginManager.apply 'jacoco'
         project.pluginManager.apply 'signing'

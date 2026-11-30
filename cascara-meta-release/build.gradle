@@ -5,10 +5,10 @@ plugins {
 }
 
 // Commands:
-//   ./gradlew createReleaseTasks
-//   ./gradlew releaseAll
-//   ./gradlew createReleaseTasks -Pexclude=cascara-ui,cascara-format-vsix
-//   ./gradlew createReleaseTasks -Pinclude=cascara-format-vsix
+//   ../gradlew createReleaseTasks
+//   ../gradlew releaseAll
+//   ../gradlew createReleaseTasks -Pexclude=cascara-ui,cascara-format-vsix
+//   ../gradlew createReleaseTasks -Pinclude=cascara-format-vsix
 //
 
 
@@ -37,19 +37,21 @@ repositories {
 dependencies {
     implementation platform("io.github.qishr:cascara-meta-bom:$cascara_version")
 
+    // Cascara Core Modules
     implementation "io.github.qishr:cascara-test-common-junit"
-
     implementation "io.github.qishr:cascara-common"
     implementation "io.github.qishr:cascara-common-annotation"
     implementation "io.github.qishr:cascara-common-io"
-    implementation "io.github.qishr:cascara-format-vsix"
-    implementation "io.github.qishr:cascara-lang-ct"
     implementation "io.github.qishr:cascara-lang-json"
     implementation "io.github.qishr:cascara-lang-xml"
     implementation "io.github.qishr:cascara-lang-yaml"
-    implementation "io.github.qishr:cascara-logging-log4j"
     implementation "io.github.qishr:cascara-schema"
+
+    // Cascara Additional Modules
+    implementation "io.github.qishr:cascara-format-vsix"
+    implementation "io.github.qishr:cascara-lang-ct"
     implementation "io.github.qishr:cascara-ui"
+    implementation "io.github.qishr:cascara-logging-log4j"
 
     // implementation "io.github.qishr:cascara-macos-files"
     // implementation "io.github.qishr:cascara-macos-menus"
