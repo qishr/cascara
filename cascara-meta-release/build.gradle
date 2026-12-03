@@ -54,7 +54,7 @@ dependencies {
     implementation "io.github.qishr:cascara-logging-log4j"
 
     // implementation "io.github.qishr:cascara-macos-files"
-    // implementation "io.github.qishr:cascara-macos-menus"
+    implementation "io.github.qishr:cascara-macos-menus"
     // implementation "io.github.qishr:cascara-module-core"
 }
 
